@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+
+# Laravel / PHP
+/vendor/
+/.env
+/.env.*
+/bootstrap/cache/
+/storage/
+
+# Laravel public builds
+/public/build/
+/public/hot
+/public/storage
+
+# Project nested paths
+/web/flexie-experts/node_modules/
+/web/flexie-experts/vendor/
+/web/flexie-experts/storage/
+/web/flexie-experts/bootstrap/cache/
+/web/flexie-experts/.env
+
+# IDE
+.idea/
+.vscode/
+
