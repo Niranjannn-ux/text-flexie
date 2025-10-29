@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+/* stylelint-disable at-rule-no-unknown */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+    html {
+        font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+        background-color: #F9FAFB; /* bg-gray-50 */
+        color: #111827; /* text-gray-900 */
+    }
+
+    /* Dark mode overrides (when using a .dark class on the root element) */
+    .dark body {
+        background-color: #0f172a; /* dark-900 */
+        color: #F3F4F6; /* gray-100 */
+    }
+}
+
+@layer components {
+    /* Glassmorphism Components */
+    .glass-card {
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+
+    .glass-nav {
+        background-color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(229, 231, 235, 0.2);
+    }
+
+    .dark .glass-nav {
+        background-color: rgba(15, 23, 42, 0.8);
+        border-bottom-color: rgba(55, 65, 81, 0.2);
+    }
+
+    /* Button Components */
+    .btn-primary {
+        background: linear-gradient(135deg, #4f46e5 0%, #22d3ee 100%);
+        color: #ffffff;
+        padding: 0.75rem 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 300ms;
+    }
+
+    .btn-secondary {
+        background-color: #ffffff;
+        color: #111827;
+        padding: 0.75rem 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 300ms;
+    }
+
+    .btn-ghost {
+        color: #4f46e5;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 300ms;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        background: transparent;
+        border: none;
+    }
+
+    /* Card Components */
+    .card {
+        background-color: #ffffff;
+        border-radius: 0.75rem;
+        box-shadow: 0 6px 15px rgba(15, 23, 42, 0.06);
+        transition: all 300ms;
+    }
+
+    .card-glass {
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        transition: all 300ms;
+    }
+
+    /* Input Components */
+    .input-primary {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(209, 213, 219, 1);
+        background: #ffffff;
+        color: #111827;
+        transition: all 300ms;
+    }
+
+    .input-primary:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+        border-color: transparent;
+    }
+
+    .dark .input-primary {
+        background-color: #0f172a;
+        color: #f3f4f6;
+        border-color: rgba(55, 65, 81, 1);
+    }
+
+    .dark .input-primary::placeholder {
+        color: rgba(148, 163, 184, 1);
+    }
+
+    /* Navigation Components */
+    .nav-link {
+        color: #374151;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 200ms;
+    }
+
+    .nav-link:hover {
+        color: #4f46e5;
+        background-color: rgba(79, 70, 229, 0.06);
+    }
+
+    .nav-link-active {
+        color: #4f46e5;
+        background-color: rgba(79, 70, 229, 0.06);
+    }
+
+    /* Stat / Dashboard Components */
+    .stat-card {
+        background-color: #ffffff;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(229, 231, 235, 0.5);
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 300ms;
+    }
+
+    .stat-card:hover {
+        transform: scale(1.05);
+    }
+
+    .stat-number {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #4b5563;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .dark .stat-label {
+        color: #9ca3af;
+    }
+
+    .dark .stat-number {
+        color: #60a5fa;
+    }
+
+    .dark .stat-card {
+        background-color: #0f172a;
+        border-color: rgba(55, 65, 81, 0.5);
+    }
+
+    /* Service Card */
+    .service-card {
+        background-color: #ffffff;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(229, 231, 235, 0.5);
+        padding: 1.5rem;
+        transition: all 300ms;
+        cursor: pointer;
+    }
+
+    /* Badge Components */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.125rem 0.625rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .badge-primary {
+        background-color: rgba(79, 70, 229, 0.08);
+        color: #4f46e5;
+    }
+
+    .dark .badge-primary {
+        background-color: rgba(79, 70, 229, 0.12);
+        color: #c7d2fe;
+    }
+
+    .badge-success {
+        background-color: #ecfdf5;
+        color: #065f46;
+    }
+
+    .badge-warning {
+        background-color: #fffbeb;
+        color: #92400e;
+    }
+
+    .badge-danger {
+        background-color: #fff1f2;
+        color: #dc2626;
+    }
+
+    .dark .badge-danger {
+        background-color: rgba(239, 68, 68, 0.06);
+        color: #fca5a5;
+    }
+
+    /* Loading / Skeleton */
+    .loading-spinner {
+        height: 2rem;
+        width: 2rem;
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        border-bottom-color: #4f46e5;
+        animation: spin 1s linear infinite;
+    }
+
+    .loading-skeleton {
+        height: 1rem;
+        width: 100%;
+        border-radius: 0.375rem;
+        background-color: #e5e7eb;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .dark .loading-skeleton {
+        background-color: #374151;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+        position: relative;
+        display: inline-flex;
+        height: 1.5rem;
+        width: 2.75rem;
+        align-items: center;
+        border-radius: 9999px;
+        background-color: #e5e7eb;
+        transition: background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    }
+
+    .dark .theme-toggle {
+        background-color: #374151;
+    }
+
+    .theme-toggle-checked {
+        background-color: #4f46e5;
+    }
+
+    .theme-toggle-thumb {
+        height: 1rem;
+        width: 1rem;
+        transform: translateX(0);
+        border-radius: 9999px;
+        background-color: #ffffff;
+        transition: transform 200ms ease-in-out;
+    }
+
+    .theme-toggle-thumb-checked {
+        transform: translateX(1.5rem);
+    }
+
+    .theme-toggle:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Text gradient helper */
+    .text-gradient {
+        background: linear-gradient(135deg, #4f46e5 0%, #22d3ee 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Card hover effects */
+    .card-glass:hover {
+        box-shadow: 0 20px 25px rgba(15, 23, 42, 0.08);
+        transform: translateY(-0.25rem);
+    }
+
+    .card:hover {
+        box-shadow: 0 20px 25px rgba(15, 23, 42, 0.08);
+        transform: translateY(-0.25rem);
+    }
+
+    .dark .card {
+        background-color: #0f172a;
+        border-color: rgba(55, 65, 81, 0.5);
+        box-shadow: 0 6px 15px rgba(2, 6, 23, 0.6);
+    }
+
+    /* Button states */
+    .btn-ghost:hover {
+        background-color: rgba(79, 70, 229, 0.06);
+    }
+
+    .dark .btn-ghost {
+        color: #60a5fa;
+    }
+
+    .dark .btn-ghost:hover {
+        background-color: rgba(79, 70, 229, 0.12);
+    }
+
+    .btn-ghost:focus,
+    .btn-secondary:focus,
+    .btn-primary:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-secondary:hover {
+        background-color: #f9fafb;
+    }
+
+    .btn-secondary:focus {
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3), 0 0 0 6px rgba(34, 211, 238, 0.08);
+    }
+
+    .dark .btn-secondary {
+        background-color: #0f172a;
+        color: #f3f4f6;
+        border-color: rgba(55, 65, 81, 1);
+    }
+
+    .dark .btn-secondary:hover {
+        background-color: #0b1220;
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 10px 15px rgba(15, 23, 42, 0.08);
+        transform: scale(1.05);
+    }
+
+    .btn-primary:focus {
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3), 0 0 0 6px rgba(34, 211, 238, 0.08);
+    }
+
+    /* Tailwind @apply rules removed for compatibility with linters/builds that do not support @apply;
+       Existing explicit CSS rules above provide base styles for these components, and Tailwind
+       utility usage should be handled in a Tailwind-processed stylesheet or via equivalent CSS. */
+}
+
+@layer utilities {
+    .text-gradient {
+        background: linear-gradient(135deg, #4f46e5 0%, #22d3ee 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .shadow-glass {
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+
+    .backdrop-blur-glass {
+        backdrop-filter: blur(16px) saturate(180%);
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #f3f4f6;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background-color: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background-color: #6b7280;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #4b5563;
+}
+
+/* Selection */
+::selection {
+    background-color: rgba(224, 231, 255, 1);
+    color: #3730a3;
+}
+
+/* Focus Styles */
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+    outline-offset: 2px;
+}
+
+/* Keyframes (basic examples used above) */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Keep Tailwind @apply utilities that are processed by your build */

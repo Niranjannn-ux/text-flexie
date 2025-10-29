@@ -1,0 +1,29 @@
+{
+    "name": "flexie-experts",
+    "version": "1.0.0",
+    "description": "Flexie Experts - B2B Service Marketplace",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "watch": "vite build --watch"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.7",
+        "@tailwindcss/typography": "^0.5.10",
+        "alpinejs": "^3.13.3",
+        "autoprefixer": "^10.4.16",
+        "axios": "^1.6.4",
+        "framer-motion": "^10.16.16",
+        "gsap": "^3.12.2",
+        "laravel-vite-plugin": "^1.0.0",
+        "postcss": "^8.4.32",
+        "tailwindcss": "^3.4.0",
+        "vite": "^5.0.0"
+    },
+    "dependencies": {
+        "@heroicons/react": "^2.0.18",
+        "lottie-web": "^5.12.2"
+    }
+}

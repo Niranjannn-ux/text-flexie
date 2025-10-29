@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'Flexie Experts') }} - @yield('title', 'B2B Service Marketplace')</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="@yield('description', 'Connect with top service providers for your business needs. Professional services delivered with excellence.')">
+    <meta name="keywords" content="@yield('keywords', 'business services, professional services, B2B marketplace, service providers')">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('title', 'Flexie Experts - B2B Service Marketplace')">
+    <meta property="og:description" content="@yield('description', 'Connect with top service providers for your business needs.')">
+    <meta property="og:image" content="@yield('og_image', asset('images/og-image.jpg'))">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ url()->current() }}">
+    <meta property="twitter:title" content="@yield('title', 'Flexie Experts - B2B Service Marketplace')">
+    <meta property="twitter:description" content="@yield('description', 'Connect with top service providers for your business needs.')">
+    <meta property="twitter:image" content="@yield('og_image', asset('images/og-image.jpg'))">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700,800" rel="stylesheet" />
+
+    <!-- Scripts -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    <!-- Livewire Styles -->
+    @livewireStyles
+    
+    <!-- Additional Styles -->
+    @stack('styles')
+</head>
+<body class="h-full bg-gray-50 dark:bg-dark-900 antialiased">
+    <div id="app" class="min-h-full">
+        <!-- Navigation -->
+        <nav class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300" x-data="{ mobileMenuOpen: false, scrolled: false }" 
+             @scroll.window="scrolled = window.scrollY > 20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <a href="{{ route('home') }}" class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xl font-bold text-gray-900 dark:text-white">Flexie Experts</span>
+                        </a>
+                    </div>
+
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">
+                                Home
+                            </a>
+                            <a href="{{ route('services.index') }}" class="nav-link {{ request()->routeIs('services.*') ? 'nav-link-active' : '' }}">
+                                Services
+                            </a>
+                            <a href="{{ route('providers.index') }}" class="nav-link {{ request()->routeIs('providers.*') ? 'nav-link-active' : '' }}">
+                                Providers
+                            </a>
+                            <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'nav-link-active' : '' }}">
+                                About
+                            </a>
+                            <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact') ? 'nav-link-active' : '' }}">
+                                Contact
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right side items -->
+                    <div class="hidden md:flex items-center space-x-4">
+                        <!-- Theme Toggle -->
+                        <button id="theme-toggle" type="button" 
+                                class="theme-toggle focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg p-2.5">
+                            <span class="theme-toggle-thumb"></span>
+                        </button>
+
+                        @auth
+                            <!-- User Menu -->
+                            <div class="relative" x-data="{ open: false }">
+                                <button @click="open = !open" class="flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                    <img class="w-8 h-8 rounded-full" src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}">
+                                    <span class="hidden lg:block">{{ auth()->user()->name }}</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+
+                                <!-- Dropdown Menu -->
+                                <div x-show="open" @click.away="open = false" 
+                                     x-transition:enter="transition ease-out duration-100"
+                                     x-transition:enter-start="transform opacity-0 scale-95"
+                                     x-transition:enter-end="transform opacity-100 scale-100"
+                                     x-transition:leave="transition ease-in duration-75"
+                                     x-transition:leave-start="transform opacity-100 scale-100"
+                                     x-transition:leave-end="transform opacity-0 scale-95"
+                                     class="absolute right-0 mt-2 w-48 bg-white dark:bg-dark-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
+                                    
+                                    @if(auth()->user()->isAdmin())
+                                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-700">
+                                            Admin Dashboard
+                                        </a>
+                                    @elseif(auth()->user()->isProvider())
+                                        <a href="{{ route('provider.dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-700">
+                                            Provider Dashboard
+                                        </a>
+                                    @elseif(auth()->user()->isServiceman())
+                                        <a href="{{ route('serviceman.dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-700">
+                                            Serviceman Dashboard
+                                        </a>
+                                    @else
+                                        <a href="{{ route('client.dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-700">
+                                            My Dashboard
+                                        </a>
+                                    @endif
+                                    
+                                    <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-700">
+                                        Profile Settings
+                                    </a>
+                                    
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-700">
+                                            Sign Out
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        @else
+                            <!-- Auth Links -->
+                            <a href="{{ route('login') }}" class="btn-ghost">
+                                Sign In
+                            </a>
+                            <a href="{{ route('register') }}" class="btn-primary">
+                                Get Started
+                            </a>
+                        @endauth
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden">
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" 
+                                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500">
+                            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                <path :class="{'hidden': mobileMenuOpen, 'inline-flex': !mobileMenuOpen }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                <path :class="{'hidden': !mobileMenuOpen, 'inline-flex': mobileMenuOpen }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div x-show="mobileMenuOpen" 
+                 x-transition:enter="transition ease-out duration-100"
+                 x-transition:enter-start="transform opacity-0 scale-95"
+                 x-transition:enter-end="transform opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-75"
+                 x-transition:leave-start="transform opacity-100 scale-100"
+                 x-transition:leave-end="transform opacity-0 scale-95"
+                 class="md:hidden bg-white dark:bg-dark-800 border-t border-gray-200 dark:border-gray-700">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="{{ route('home') }}" class="nav-link block px-3 py-2 text-base font-medium {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">
+                        Home
+                    </a>
+                    <a href="{{ route('services.index') }}" class="nav-link block px-3 py-2 text-base font-medium {{ request()->routeIs('services.*') ? 'nav-link-active' : '' }}">
+                        Services
+                    </a>
+                    <a href="{{ route('providers.index') }}" class="nav-link block px-3 py-2 text-base font-medium {{ request()->routeIs('providers.*') ? 'nav-link-active' : '' }}">
+                        Providers
+                    </a>
+                    <a href="{{ route('about') }}" class="nav-link block px-3 py-2 text-base font-medium {{ request()->routeIs('about') ? 'nav-link-active' : '' }}">
+                        About
+                    </a>
+                    <a href="{{ route('contact') }}" class="nav-link block px-3 py-2 text-base font-medium {{ request()->routeIs('contact') ? 'nav-link-active' : '' }}">
+                        Contact
+                    </a>
+                    
+                    @auth
+                        <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                            @if(auth()->user()->isAdmin())
+                                <a href="{{ route('admin.dashboard') }}" class="nav-link block px-3 py-2 text-base font-medium">
+                                    Admin Dashboard
+                                </a>
+                            @elseif(auth()->user()->isProvider())
+                                <a href="{{ route('provider.dashboard') }}" class="nav-link block px-3 py-2 text-base font-medium">
+                                    Provider Dashboard
+                                </a>
+                            @elseif(auth()->user()->isServiceman())
+                                <a href="{{ route('serviceman.dashboard') }}" class="nav-link block px-3 py-2 text-base font-medium">
+                                    Serviceman Dashboard
+                                </a>
+                            @else
+                                <a href="{{ route('client.dashboard') }}" class="nav-link block px-3 py-2 text-base font-medium">
+                                    My Dashboard
+                                </a>
+                            @endif
+                            
+                            <a href="{{ route('profile.edit') }}" class="nav-link block px-3 py-2 text-base font-medium">
+                                Profile Settings
+                            </a>
+                            
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="nav-link block w-full text-left px-3 py-2 text-base font-medium">
+                                    Sign Out
+                                </button>
+                            </form>
+                        </div>
+                    @else
+                        <div class="border-t border-gray-200 dark:border-gray-700 pt-4 space-y-2">
+                            <a href="{{ route('login') }}" class="btn-ghost block text-center">
+                                Sign In
+                            </a>
+                            <a href="{{ route('register') }}" class="btn-primary block text-center">
+                                Get Started
+                            </a>
+                        </div>
+                    @endauth
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="pt-16">
+            @yield('content')
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-dark-800 border-t border-gray-200 dark:border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Company Info -->
+                    <div class="col-span-1 md:col-span-2">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xl font-bold text-gray-900 dark:text-white">Flexie Experts</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 max-w-md">
+                            Connect with top service providers for your business needs. Professional services delivered with excellence and reliability.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                            Quick Links
+                        </h3>
+                        <ul class="space-y-2">
+                            <li><a href="{{ route('services.index') }}" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Services</a></li>
+                            <li><a href="{{ route('providers.index') }}" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Providers</a></li>
+                            <li><a href="{{ route('about') }}" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About Us</a></li>
+                            <li><a href="{{ route('contact') }}" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                            Support
+                        </h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Help Center</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Privacy Policy</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Terms of Service</a></li>
+                            <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+                    <div class="flex flex-col md:flex-row justify-between items-center">
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            © {{ date('Y') }} Flexie Experts. All rights reserved.
+                        </p>
+                        <div class="mt-4 md:mt-0 flex items-center space-x-4">
+                            <span class="text-gray-600 dark:text-gray-400 text-sm">Made with ❤️ for businesses</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Livewire Scripts -->
+    @livewireScripts
+    
+    <!-- Additional Scripts -->
+    @stack('scripts')
+</body>
+</html>
